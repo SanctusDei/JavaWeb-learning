@@ -1,0 +1,10 @@
+# Maven 构建产物
+target/
+*.class
+
+# IntelliJ IDEA 本地配置
+.idea/
+*.iml
+
+# Codex 本地配置
+/.codex/
