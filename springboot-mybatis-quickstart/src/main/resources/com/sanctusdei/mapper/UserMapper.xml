@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sanctusdei.mapper.UserMapper">
+
+    <select id="findAll" resultType="com.sanctusdei.pojo.User">
+        select * from user
+    </select>
+
+    <select id="findByUsernameAndPassword" resultType="com.sanctusdei.pojo.User">
+        select * from user where username= #{username} and password= #{password}
+    </select>
+
+    <delete id="deleteById">
+        delete from user where id = #{id}
+    </delete>
+
+    <insert id="insert">
+        insert into user(username, password, name, age) values(#{username}, #{password}, #{name}, #{age})
+    </insert>
+
+    <update id="update">
+        update user set username = #{username}, password = #{password}, name= #{name}, age= #{age} where id = #{id}
+    </update>
+
+</mapper>
