@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>用户列表</title>
+    <style>
+        body {
+            font-family: "Microsoft YaHei", sans-serif;
+            background-color: #f5f7fa;
+            margin: 0;
+            padding: 40px 20px;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 24px;
+        }
+        table {
+            width: 80%;
+            max-width: 1000px;
+            margin: 0 auto;
+            border-collapse: collapse;
+            background-color: #fff;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+        }
+        th, td {
+            padding: 12px 16px;
+            text-align: center;
+            border: 1px solid #ebeef5;
+        }
+        th {
+            background-color: #409eff;
+            color: #ffffff;
+            font-weight: 600;
+        }
+        tr:nth-child(even) {
+            background-color: #fafafa;
+        }
+        tr:hover {
+            background-color: #ecf5ff;
+        }
+    </style>
+</head>
+<body>
+<div id="app">
+    <h1>用户信息列表</h1>
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>用户名</th>
+            <th>密码</th>
+            <th>姓名</th>
+            <th>年龄</th>
+            <th>更新时间</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr v-for="user in userList" :key="user.id">
+            <td>{{ user.id }}</td>
+            <td>{{ user.username }}</td>
+            <td>{{ user.password }}</td>
+            <td>{{ user.name }}</td>
+            <td>{{ user.age }}</td>
+            <td>{{ user.updateTime }}</td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+
+<!-- 引入 Vue 3 和 Axios（使用 CDN，无需额外下载本地 JS 文件） -->
+<script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+<script src="https://unpkg.com/axios/dist/axios.min.js"></script>
+<script>
+    const { createApp } = Vue;
+
+    createApp({
+        data() {
+            return {
+                userList: []
+            };
+        },
+        mounted() {
+            // 页面加载完成后向后端请求用户数据
+            axios.get('/list')
+                .then(response => {
+                    this.userList = response.data;
+                })
+                .catch(error => {
+                    console.error('获取用户数据失败：', error);
+                });
+        }
+    }).mount('#app');
+</script>
+</body>
+</html>
