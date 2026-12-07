@@ -1,0 +1,13 @@
+package com.sanctusdei;
+
+import org.junit.jupiter.api.Test;
+import org.springframework.boot.test.context.SpringBootTest;
+
+@SpringBootTest
+class TiasWebManagementApplicationTests {
+
+    @Test
+    void contextLoads() {
+    }
+
+}

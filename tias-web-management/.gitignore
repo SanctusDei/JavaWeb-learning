@@ -1,0 +1,3 @@
+/backend/target/
+/deploy/nginx/logs/
+/deploy/nginx/temp/
