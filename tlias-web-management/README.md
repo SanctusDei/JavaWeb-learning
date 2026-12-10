@@ -17,7 +17,7 @@
 
 ```sh
 mvn package
-java -jar backend/target/tias-web-management-0.0.1-SNAPSHOT.jar --server.address=127.0.0.1 --server.port=8080
+java -jar backend/target/tlias-web-management-0.0.1-SNAPSHOT.jar --server.address=127.0.0.1 --server.port=8080
 ```
 
 ## 启动前端

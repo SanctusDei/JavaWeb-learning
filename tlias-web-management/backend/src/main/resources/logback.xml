@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+
+    <!-- 公共属性 -->
+    <property name="LOG_PATH" value="logs"/>
+
+    <property name="LOG_PATTERN"
+              value="%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{50} - %msg%n"/>
+
+    <!-- 控制台日志输出 -->
+    <appender name="STDOUT"
+              class="ch.qos.logback.core.ConsoleAppender">
+
+        <encoder>
+            <charset>UTF-8</charset>
+            <pattern>${LOG_PATTERN}</pattern>
+        </encoder>
+
+    </appender>
+
+    <!-- 文件日志输出 -->
+    <appender name="FILE"
+              class="ch.qos.logback.core.rolling.RollingFileAppender">
+
+        <!-- 当前正在写入的日志 -->
+        <file>${LOG_PATH}/tlias.log</file>
+
+        <!-- 滚动策略：按日期和文件大小滚动 -->
+        <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+
+            <!-- 历史日志命名规则 -->
+            <fileNamePattern>${LOG_PATH}/tlias-%d{yyyy-MM-dd}-%i.log.gz</fileNamePattern>
+
+            <!-- 单文件滚动阈值 -->
+            <maxFileSize>10MB</maxFileSize>
+
+            <!-- 保留30天历史日志 -->
+            <maxHistory>30</maxHistory>
+
+            <!-- 历史日志总容量限制 -->
+            <totalSizeCap>1GB</totalSizeCap>
+
+            <!-- 启动时清理过期日志 -->
+            <cleanHistoryOnStart>true</cleanHistoryOnStart>
+
+        </rollingPolicy>
+
+        <encoder>
+            <charset>UTF-8</charset>
+            <pattern>${LOG_PATTERN}</pattern>
+        </encoder>
+
+    </appender>
+
+    <!-- 业务代码日志级别 -->
+    <logger name="com.sanctusdei" level="DEBUG"/>
+
+    <!-- 全局默认日志级别 -->
+    <root level="INFO">
+        <appender-ref ref="STDOUT"/>
+        <appender-ref ref="FILE"/>
+    </root>
+
+</configuration>
