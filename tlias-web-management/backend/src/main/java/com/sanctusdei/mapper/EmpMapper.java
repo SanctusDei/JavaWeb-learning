@@ -1,10 +1,12 @@
 package com.sanctusdei.mapper;
 
 import com.sanctusdei.pojo.Emp;
+import com.sanctusdei.pojo.EmpQueryParam;
 import com.sanctusdei.pojo.PageResult;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Select;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @Mapper
@@ -22,7 +24,10 @@ public interface EmpMapper {
 //    @Select("select e.*, d.name as deptName from emp e left join dept d on e.dept_id = d.id order by e.update_time desc limit #{start}, #{pageSize}")
 //    List<Emp> list(Integer start, Integer pageSize);
 
-    @Select("select e.*, d.name as deptName from emp e left join dept d on e.dept_id" +
-            "= d.id order by e.update_time desc ")
-    List<Emp> list();
+//    @Select("select e.*, d.name as deptName from emp e left join dept d on e.dept_id = d.id " +
+//            "where e.name like '%' + #{name} + '%' and e.gender = #{gender} and e.entry_date between #{start} and #{end} " +
+//            "order by e.update_time desc ")
+
+    List<Emp> list(EmpQueryParam empQueryParam);
+
 }

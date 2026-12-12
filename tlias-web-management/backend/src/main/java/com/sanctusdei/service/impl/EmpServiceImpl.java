@@ -4,12 +4,14 @@ import com.github.pagehelper.Page;
 import com.github.pagehelper.PageHelper;
 import com.sanctusdei.mapper.EmpMapper;
 import com.sanctusdei.pojo.Emp;
+import com.sanctusdei.pojo.EmpQueryParam;
 import com.sanctusdei.pojo.PageResult;
 import com.sanctusdei.service.EmpService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.web.bind.annotation.RequestParam;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @Service
@@ -34,19 +36,20 @@ public class EmpServiceImpl implements EmpService {
      *       1. 定义的SQL语句结尾不能加封号;
      *       2. PageHelper 仅仅能对紧跟在其后母的第一个查询语句进行分页处理
      * */
+
     @Override
-    public PageResult<Emp> page(Integer page, Integer pageSize) {
+    public PageResult<Emp> page(EmpQueryParam empQueryParam) {
+
         //1. 设置分页参数(PageHelper)
-        PageHelper.startPage(page, pageSize);
+        PageHelper.startPage(empQueryParam.getPage(), empQueryParam.getPageSize());
 
         //2. 执行查询
-        List<Emp> empList = empMapper.list();
+        List<Emp> empList = empMapper.list(empQueryParam);
 
         //3. 解析并封装结果
         Page<Emp> p = (Page<Emp>) empList;
 
         return new PageResult<>(p.getTotal(), p.getResult());
-
 
     }
 }

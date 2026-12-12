@@ -1,16 +1,25 @@
 package com.sanctusdei.service;
 
 import com.sanctusdei.pojo.Emp;
+import com.sanctusdei.pojo.EmpQueryParam;
 import com.sanctusdei.pojo.PageResult;
+import org.springframework.format.annotation.DateTimeFormat;
+
+import java.time.LocalDate;
 
 
 public interface EmpService {
 
     /**
-     * 分页查询
+     * 分页条件查询
      * @param page 页码
      * @param pageSize 每页记录数
+     * @param name 查询姓名
+     * @param gender 查询性别
+     * @param begin 查询入职起始时间
+     * @param end 查询入职截止时间
      * @return 返回当前页的员工信息
      * */
-    PageResult<Emp> page(Integer page, Integer pageSize);
+
+    PageResult<Emp> page(EmpQueryParam empQueryParam);
 }

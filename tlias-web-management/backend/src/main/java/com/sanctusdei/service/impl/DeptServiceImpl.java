@@ -17,15 +17,14 @@ public class DeptServiceImpl implements DeptService {
 
     @Override
     public List<Dept> findAll(){
-
        return deptMapper.findAll();
-
     }
 
     @Override
     public void deleteById(Integer id) {
 
         deptMapper.deleteById(id);
+
     }
 
     @Override

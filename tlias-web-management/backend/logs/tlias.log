@@ -1,0 +1,40 @@
+2026-12-11 22:12:01.450 [main] INFO  com.sanctusdei.TiasWebManagementApplication - Starting TiasWebManagementApplication using Java 21.0.13.1 with PID 124800 (/home/Master/learning/JavaWeb/tlias-web-management/backend/target/classes started by Master in /home/Master/learning/JavaWeb/tlias-web-management/backend)
+2026-12-11 22:12:01.451 [main] DEBUG com.sanctusdei.TiasWebManagementApplication - Running with Spring Boot v4.0.10, Spring v7.0.11
+2026-12-11 22:12:01.456 [main] INFO  com.sanctusdei.TiasWebManagementApplication - No active profile set, falling back to 1 default profile: "default"
+2026-12-11 22:12:01.948 [main] INFO  org.springframework.boot.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+2026-12-11 22:12:01.963 [main] INFO  org.apache.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2026-12-11 22:12:01.964 [main] INFO  org.apache.catalina.core.StandardService - Starting service [Tomcat]
+2026-12-11 22:12:01.964 [main] INFO  org.apache.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-12-11 22:12:01.991 [main] INFO  o.s.b.w.c.servlet.WebApplicationContextInitializer - Root WebApplicationContext: initialization completed in 510 ms
+2026-12-11 22:12:02.277 [main] INFO  org.apache.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
+2026-12-11 22:12:02.292 [main] INFO  org.springframework.boot.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path '/'
+2026-12-11 22:12:02.295 [main] INFO  com.sanctusdei.TiasWebManagementApplication - Started TiasWebManagementApplication in 1.169 seconds (process running for 1.854)
+2026-12-11 22:12:31.660 [main] INFO  com.sanctusdei.TiasWebManagementApplication - Starting TiasWebManagementApplication using Java 21.0.13.1 with PID 124995 (/home/Master/learning/JavaWeb/tlias-web-management/backend/target/classes started by Master in /home/Master/learning/JavaWeb/tlias-web-management/backend)
+2026-12-11 22:12:31.661 [main] DEBUG com.sanctusdei.TiasWebManagementApplication - Running with Spring Boot v4.0.10, Spring v7.0.11
+2026-12-11 22:12:31.661 [main] INFO  com.sanctusdei.TiasWebManagementApplication - No active profile set, falling back to 1 default profile: "default"
+2026-12-11 22:12:32.122 [main] INFO  org.springframework.boot.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+2026-12-11 22:12:32.130 [main] INFO  org.apache.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2026-12-11 22:12:32.131 [main] INFO  org.apache.catalina.core.StandardService - Starting service [Tomcat]
+2026-12-11 22:12:32.131 [main] INFO  org.apache.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-12-11 22:12:32.152 [main] INFO  o.s.b.w.c.servlet.WebApplicationContextInitializer - Root WebApplicationContext: initialization completed in 466 ms
+2026-12-11 22:12:32.419 [main] INFO  org.apache.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
+2026-12-11 22:12:32.425 [main] WARN  o.s.b.w.s.s.c.AnnotationConfigServletWebServerApplicationContext - Exception encountered during context initialization - cancelling refresh attempt: org.springframework.context.ApplicationContextException: Failed to start bean 'webServerStartStop'
+2026-12-11 22:12:32.431 [main] INFO  o.s.b.a.logging.ConditionEvaluationReportLogger - 
+
+Error starting ApplicationContext. To display the condition evaluation report re-run your application with 'debug' enabled.
+2026-12-11 22:12:32.437 [main] ERROR o.s.b.diagnostics.LoggingFailureAnalysisReporter - 
+
+***************************
+APPLICATION FAILED TO START
+***************************
+
+Description:
+
+Web server failed to start. Port 8080 was already in use.
+
+Action:
+
+Identify and stop the process that's listening on port 8080 or configure this application to listen on another port.
+
+2026-12-11 22:13:04.467 [SpringApplicationShutdownHook] INFO  org.springframework.boot.tomcat.GracefulShutdown - Commencing graceful shutdown. Waiting for active requests to complete
+2026-12-11 22:13:04.472 [tomcat-shutdown] INFO  org.springframework.boot.tomcat.GracefulShutdown - Graceful shutdown complete
