@@ -4,6 +4,7 @@ import com.sanctusdei.pojo.Emp;
 import com.sanctusdei.pojo.EmpQueryParam;
 import com.sanctusdei.pojo.PageResult;
 import org.apache.ibatis.annotations.Mapper;
+import org.apache.ibatis.annotations.Options;
 import org.apache.ibatis.annotations.Select;
 
 import java.time.LocalDate;
@@ -11,6 +12,7 @@ import java.util.List;
 
 @Mapper
 public interface EmpMapper {
+
     // 原始分页查询实现
 //    /**
 //     * 查询总记录数
@@ -23,11 +25,17 @@ public interface EmpMapper {
 //     * */
 //    @Select("select e.*, d.name as deptName from emp e left join dept d on e.dept_id = d.id order by e.update_time desc limit #{start}, #{pageSize}")
 //    List<Emp> list(Integer start, Integer pageSize);
-
 //    @Select("select e.*, d.name as deptName from emp e left join dept d on e.dept_id = d.id " +
 //            "where e.name like '%' + #{name} + '%' and e.gender = #{gender} and e.entry_date between #{start} and #{end} " +
 //            "order by e.update_time desc ")
 
+    /// 条件查询
+    /// @param empQueryParam 查询参数
+    /// @return 查询到的员工列表
     List<Emp> list(EmpQueryParam empQueryParam);
+
+    /// 添加员工基本信息
+    /// @param emp 员工基本信息
+    void insert(Emp emp);
 
 }

@@ -2,16 +2,20 @@ package com.sanctusdei.service.impl;
 
 import com.github.pagehelper.Page;
 import com.github.pagehelper.PageHelper;
+import com.sanctusdei.mapper.EmpExprMapper;
 import com.sanctusdei.mapper.EmpMapper;
 import com.sanctusdei.pojo.Emp;
+import com.sanctusdei.pojo.EmpExpr;
 import com.sanctusdei.pojo.EmpQueryParam;
 import com.sanctusdei.pojo.PageResult;
 import com.sanctusdei.service.EmpService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.util.CollectionUtils;
 import org.springframework.web.bind.annotation.RequestParam;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Service
@@ -19,6 +23,10 @@ public class EmpServiceImpl implements EmpService {
 
     @Autowired
     private EmpMapper empMapper;
+
+    @Autowired
+    private EmpExprMapper empExprMapper;
+
         // 原始分页查询
 //    @Override
 //    public PageResult<Emp> page(@RequestParam(defaultValue = "1") Integer page, @RequestParam(defaultValue = "10") Integer pageSize){
@@ -28,14 +36,6 @@ public class EmpServiceImpl implements EmpService {
 //        return new PageResult<>(total, empList);
 //    }
 
-    /**
-     * PageHelper分页查询
-     * @param page 页码
-     * @param pageSize 每页记录数量
-     * 注意事项:
-     *       1. 定义的SQL语句结尾不能加封号;
-     *       2. PageHelper 仅仅能对紧跟在其后母的第一个查询语句进行分页处理
-     * */
 
     @Override
     public PageResult<Emp> page(EmpQueryParam empQueryParam) {
@@ -51,5 +51,28 @@ public class EmpServiceImpl implements EmpService {
 
         return new PageResult<>(p.getTotal(), p.getResult());
 
+    }
+
+    @Override
+    public void save(Emp emp) {
+
+        // 1. 保存员工基本信息
+        emp.setCreateTime(LocalDateTime.now());
+        emp.setUpdateTime(LocalDateTime.now());
+        empMapper.insert(emp);
+
+        // 2. 保存员工工作经历信息
+        List<EmpExpr> empExprList = emp.getExprList();
+
+        if(!CollectionUtils.isEmpty(empExprList)) {
+            // 遍历集合, 为empId赋值
+
+            empExprList.forEach(empExpr -> {
+                empExpr.setEmpId(emp.getId());
+            });
+
+            empExprMapper.insertBatch(empExprList);
+
+        }
     }
 }

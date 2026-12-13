@@ -22,4 +22,10 @@ public interface EmpService {
      * */
 
     PageResult<Emp> page(EmpQueryParam empQueryParam);
+    /**
+     * 新增员工
+     * @param emp 员工基本信息
+     * */
+    void save(Emp emp);
+
 }
