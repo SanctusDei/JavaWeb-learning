@@ -56,7 +56,4 @@ public class DeptController {
         return Result.success(dept);
     }
 
-
-
-
 }

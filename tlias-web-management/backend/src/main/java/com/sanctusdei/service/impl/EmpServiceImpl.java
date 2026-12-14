@@ -3,14 +3,14 @@ package com.sanctusdei.service.impl;
 import com.github.pagehelper.Page;
 import com.github.pagehelper.PageHelper;
 import com.sanctusdei.mapper.EmpExprMapper;
+import com.sanctusdei.mapper.EmpLogMapper;
 import com.sanctusdei.mapper.EmpMapper;
-import com.sanctusdei.pojo.Emp;
-import com.sanctusdei.pojo.EmpExpr;
-import com.sanctusdei.pojo.EmpQueryParam;
-import com.sanctusdei.pojo.PageResult;
+import com.sanctusdei.pojo.*;
+import com.sanctusdei.service.EmpLogService;
 import com.sanctusdei.service.EmpService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.CollectionUtils;
 import org.springframework.web.bind.annotation.RequestParam;
 
@@ -25,6 +25,9 @@ public class EmpServiceImpl implements EmpService {
     private EmpMapper empMapper;
 
     @Autowired
+    private EmpLogService empLogService;
+
+    @Autowired
     private EmpExprMapper empExprMapper;
 
         // 原始分页查询
@@ -35,7 +38,6 @@ public class EmpServiceImpl implements EmpService {
 //        List<Emp> empList = empMapper.list(start, pageSize);
 //        return new PageResult<>(total, empList);
 //    }
-
 
     @Override
     public PageResult<Emp> page(EmpQueryParam empQueryParam) {
@@ -53,26 +55,36 @@ public class EmpServiceImpl implements EmpService {
 
     }
 
+    // 开启所有异常都会回滚
+    @Transactional(rollbackFor = {Exception.class}) //事务管理 - 默认出现运行时异常RuntimeException才会回滚
     @Override
     public void save(Emp emp) {
+        try {
 
-        // 1. 保存员工基本信息
-        emp.setCreateTime(LocalDateTime.now());
-        emp.setUpdateTime(LocalDateTime.now());
-        empMapper.insert(emp);
+            // 1. 保存员工基本信息
+            emp.setCreateTime(LocalDateTime.now());
+            emp.setUpdateTime(LocalDateTime.now());
+            empMapper.insert(emp);
 
-        // 2. 保存员工工作经历信息
-        List<EmpExpr> empExprList = emp.getExprList();
+            int i = 1 / 0;
+            // 2. 保存员工工作经历信息
+            List<EmpExpr> empExprList = emp.getExprList();
 
-        if(!CollectionUtils.isEmpty(empExprList)) {
-            // 遍历集合, 为empId赋值
+            if(!CollectionUtils.isEmpty(empExprList)) {
+                // 遍历集合, 为empId赋值
 
-            empExprList.forEach(empExpr -> {
-                empExpr.setEmpId(emp.getId());
-            });
+                empExprList.forEach(empExpr -> {
+                    empExpr.setEmpId(emp.getId());
+                });
 
-            empExprMapper.insertBatch(empExprList);
+                empExprMapper.insertBatch(empExprList);
 
+            }
+
+        } finally {
+            // 记录操作日志
+            EmpLog empLog = new EmpLog(null, LocalDateTime.now(), "新增员工信息" + emp);
+            empLogService.insertLog(empLog);
         }
     }
 }
