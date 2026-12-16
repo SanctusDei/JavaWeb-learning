@@ -38,4 +38,12 @@ public interface EmpMapper {
     /// @param emp 员工基本信息
     void insert(Emp emp);
 
+    /// 批量删除员工基本信息
+    /// @param ids 要删除的员工的id
+    void deleteByIds(List<Integer> ids);
+
+
+    /// 批量删除员工的工作经历
+    /// @param empIds 员工id
+    void deleteByEmpIds(List<Integer> empIds);
 }

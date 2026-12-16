@@ -6,6 +6,7 @@ import com.sanctusdei.pojo.PageResult;
 import org.springframework.format.annotation.DateTimeFormat;
 
 import java.time.LocalDate;
+import java.util.List;
 
 
 public interface EmpService {
@@ -28,4 +29,7 @@ public interface EmpService {
      * */
     void save(Emp emp);
 
+    /// 删除员工
+    /// @param ids 
+    void delete(List<Integer> ids);
 }

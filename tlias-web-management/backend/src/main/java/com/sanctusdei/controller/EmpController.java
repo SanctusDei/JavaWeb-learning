@@ -11,6 +11,8 @@ import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDate;
+import java.util.Arrays;
+import java.util.List;
 
 /*
 * 员工管理
@@ -41,4 +43,19 @@ public class EmpController {
         empService.save(emp);
         return Result.success();
     }
+
+    /// 删除员工
+    /// @param ids 删除员工的id
+    /// @return Result
+    @DeleteMapping
+    public Result delete(@RequestParam List<Integer> ids) {
+
+           log.info("删除员工: {}", ids);
+
+           empService.delete(ids);
+
+           return Result.success();
+
+    }
+
 }

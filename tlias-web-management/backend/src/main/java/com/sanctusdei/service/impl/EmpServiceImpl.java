@@ -86,4 +86,16 @@ public class EmpServiceImpl implements EmpService {
             empLogService.insertLog(empLog);
         }
     }
+
+    @Transactional(rollbackFor = {Exception.class})
+    @Override
+    public void delete(List<Integer> ids) {
+
+        //1. 批量删除员工基本信息
+        empMapper.deleteByIds(ids);
+
+        //2. 删除员工的公共经历信息
+        empMapper.deleteByEmpIds(ids);
+
+    }
 }
