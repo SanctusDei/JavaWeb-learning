@@ -1,5 +1,6 @@
 package com.sanctusdei.service.impl;
 
+import ch.qos.logback.core.model.conditional.ElseModel;
 import com.github.pagehelper.Page;
 import com.github.pagehelper.PageHelper;
 import com.sanctusdei.mapper.EmpExprMapper;
@@ -16,6 +17,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.Arrays;
 import java.util.List;
 
 @Service
@@ -96,6 +98,40 @@ public class EmpServiceImpl implements EmpService {
 
         //2. 删除员工的公共经历信息
         empMapper.deleteByEmpIds(ids);
+
+    }
+
+    /// 根据员工id来查询员工基本信息
+    /// @param id 员工id
+    /// @return 员工信息
+    @Override
+    public Emp getInfo(Integer id) {
+        return empMapper.getById(id);
+    }
+
+    /// 更新员工信息
+    /// @param emp 更新的员工信息
+    @Transactional(rollbackFor = {Exception.class})
+    @Override
+    public void update(Emp emp) {
+        //1. 根据ID修改员工基本信息
+        emp.setUpdateTime(LocalDateTime.now());
+        empMapper.updateById(emp);
+
+        //2. 根据ID修改员工的工作经历信息
+        //2.1 先删除
+        empMapper.deleteByEmpIds(List.of(emp.getId()));
+
+        //2.2 再添加
+        List<EmpExpr> exprList = emp.getExprList();
+
+        if (!CollectionUtils.isEmpty(exprList)) {
+
+            exprList.forEach(empExpr -> empExpr.setEmpId(emp.getId()));
+            empExprMapper.insertBatch(exprList);
+
+        }
+
 
     }
 }

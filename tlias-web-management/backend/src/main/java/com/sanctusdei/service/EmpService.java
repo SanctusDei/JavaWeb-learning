@@ -30,6 +30,15 @@ public interface EmpService {
     void save(Emp emp);
 
     /// 删除员工
-    /// @param ids 
+    /// @param ids
     void delete(List<Integer> ids);
+
+    /// 根据id返回员工信息
+    /// @param id 员工id
+    /// @return 返回员工信息
+    Emp getInfo(Integer id);
+
+    /// 更新员工
+    /// @param emp 更新的员工信息
+    void update(Emp emp);
 }

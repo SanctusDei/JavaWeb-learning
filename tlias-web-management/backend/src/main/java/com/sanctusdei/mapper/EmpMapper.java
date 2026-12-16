@@ -46,4 +46,14 @@ public interface EmpMapper {
     /// 批量删除员工的工作经历
     /// @param empIds 员工id
     void deleteByEmpIds(List<Integer> empIds);
+
+    /// 根据员工id来获取员工信息
+    /// @param id 员工id
+    /// @return 员工信息
+    Emp getById(Integer id);
+
+    /// 根据员工id更新员工
+    /// @param emp 新的员工信息
+    void updateById(Emp emp);
+
 }

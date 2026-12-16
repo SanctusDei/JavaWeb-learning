@@ -11,6 +11,7 @@ import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.Arrays;
 import java.util.List;
 
@@ -55,6 +56,31 @@ public class EmpController {
            empService.delete(ids);
 
            return Result.success();
+
+    }
+
+    /// 根据id来查询员工信息
+    /// @param id 员工id
+    /// @return Result.success
+    @GetMapping("/{id}")
+    public Result getInfo(@PathVariable Integer id) {
+
+        log.info("根据id来查询员工信息: {}", id);
+
+        Emp empInfo = empService.getInfo(id);
+
+        return Result.success(empInfo);
+    }
+
+    /// 新的员工信息
+    /// @param emp 新的员工信息
+    /// @return Result.success
+    @PutMapping
+    public Result update(@RequestBody Emp emp) {
+
+        log.info("修改员工: {}", emp);
+        empService.update(emp);
+        return Result.success();
 
     }
 
