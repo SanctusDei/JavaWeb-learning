@@ -16,4 +16,9 @@ mybatis:
     log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
     map-underscore-to-camel-case: true
 
-
+#配置aliyun存储
+aliyun:
+  oss:
+    endpoint: https://oss-cn-shanghai.aliyuncs.com
+    region: cn-shanghai
+    bucket-name: javaweb-ai-2027

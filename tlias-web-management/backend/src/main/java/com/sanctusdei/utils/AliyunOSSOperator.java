@@ -4,6 +4,8 @@ import com.aliyun.sdk.service.oss2.OSSClient;
 import com.aliyun.sdk.service.oss2.credentials.EnvironmentVariableCredentialsProvider;
 import com.aliyun.sdk.service.oss2.models.PutObjectRequest;
 import com.aliyun.sdk.service.oss2.transport.BinaryData;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 import java.time.LocalDate;
@@ -13,12 +15,27 @@ import java.util.UUID;
 @Component
 public class AliyunOSSOperator {
 
-    private static final String ENDPOINT = """
-            oss-cn-shanghai.aliyuncs.com""";
-    private static final String BUCKET_NAME = "javaweb-ai-2027";
-    private static final String REGION = "cn-shanghai";
+    // 方式一: 通过 @Value 注解一个属性一个属性的注入
+    /*@Value("${aliyun.oss.endpoint}")
+    private String endpoint;
+
+    @Value("${aliyun.oss.bucket-name}")
+    private String bucketName;
+
+    @Value("${aliyun.oss.region}")
+    private String region;*/
+
+    @Autowired
+    private AliyunOSSProperties aliyunOSSProperties;
 
     public String upload(byte[] content, String originalFilename) throws Exception {
+
+        String endpoint = aliyunOSSProperties.getEndpoint();
+
+        String bucketName = aliyunOSSProperties.getBucketName();
+
+        String region = aliyunOSSProperties.getRegion();
+
         String accessKeyId = System.getenv("OSS_ACCESS_KEY_ID");
         String accessKeySecret = System.getenv("OSS_ACCESS_KEY_SECRET");
 
@@ -46,25 +63,26 @@ public class AliyunOSSOperator {
 
         // 5. 创建 OSS V2 客户端
         try (OSSClient ossClient = OSSClient.newBuilder()
-                .region(REGION)
-                .endpoint(ENDPOINT)
+                .region(region)
+                .endpoint(endpoint)
                 .credentialsProvider(credentialsProvider)
                 .build()) {
 
             // 6. 构建文件上传请求
             PutObjectRequest request = PutObjectRequest.newBuilder()
-                    .bucket(BUCKET_NAME)
+                    .bucket(bucketName)
                     .key(objectName)
                     .body(BinaryData.fromBytes(content))
                     .build();
 
             // 7. 上传文件
             ossClient.putObject(request);
+
         }
 
         // 8. 返回文件访问地址
-        return "https://" + BUCKET_NAME
-                + ".oss-" + REGION + ".aliyuncs.com/"
+        return "https://" + bucketName
+                + ".oss-" + region + ".aliyuncs.com/"
                 + objectName;
     }
 }
