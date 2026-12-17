@@ -2,13 +2,10 @@ package com.sanctusdei.mapper;
 
 import com.sanctusdei.pojo.Emp;
 import com.sanctusdei.pojo.EmpQueryParam;
-import com.sanctusdei.pojo.PageResult;
 import org.apache.ibatis.annotations.Mapper;
-import org.apache.ibatis.annotations.Options;
-import org.apache.ibatis.annotations.Select;
 
-import java.time.LocalDate;
 import java.util.List;
+import java.util.Map;
 
 @Mapper
 public interface EmpMapper {
@@ -55,5 +52,10 @@ public interface EmpMapper {
     /// 根据员工id更新员工
     /// @param emp 新的员工信息
     void updateById(Emp emp);
+
+    /// 统计各职位的员工人数
+    ///
+    /// @return 职位名称及对应员工人数的集合
+    List<Map<String, Object>> countEmpJobData();
 
 }

@@ -28,5 +28,7 @@ public class UploadController {
         log.info("文件上传OSS, url: {} ", url);
 
         return Result.success(url);
+
     }
+
 }

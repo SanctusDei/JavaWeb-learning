@@ -1,126 +1,90 @@
-<?xml version="1.0" encoding="UTF-8" ?>
-<!DOCTYPE mapper
-        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
-        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
 
 <mapper namespace="com.sanctusdei.mapper.EmpMapper">
 
-    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
-        INSERT INTO emp(username, name, gender, phone, job, salary, image, entry_date, dept_id, create_time, update_time)
-        VALUES (#{username}, #{name}, #{gender}, #{phone}, #{job}, #{salary}, #{image}, #{entryDate}, #{deptId}, #{createTime}, #{updateTime})
-    </insert>
-    <update id="updateById">
-     UPDATE emp
-     <set>
-         <if test="username != null">
-             username = #{username},
-         </if>
-         <if test="password != null">
-             password = #{password},
-         </if>
-         <if test="name != null">
-             name = #{name},
-         </if>
-         <if test="gender != null">
-             gender = #{gender},
-         </if>
-         <if test="phone != null">
-             phone = #{phone},
-         </if>
-         <if test="job != null">
-             job = #{job},
-         </if>
-         <if test="salary != null">
-             salary = #{salary},
-         </if>
-         <if test="image != null">
-             image = #{image},
-         </if>
-         <if test="entryDate != null">
-             entry_date = #{entryDate},
-         </if>
-         <if test="deptId != null">
-             dept_id = #{deptId},
-         </if>
-         update_time = #{updateTime}
-     </set>
-     WHERE id = #{id}
- </update>
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id"> INSERT INTO emp(username, name,
+        gender, phone, job, salary, image, entry_date, dept_id, create_time, update_time) VALUES
+        (#{username}, #{name}, #{gender}, #{phone}, #{job}, #{salary}, #{image}, #{entryDate},
+        #{deptId}, #{createTime}, #{updateTime}) </insert>
+    <update id="updateById"> UPDATE emp <set>
+            <if test="username != null"> username = #{username}, </if>
+            <if test="password != null"> password = #{password}, </if>
+            <if test="name != null"> name = #{name}, </if>
+            <if test="gender != null"> gender = #{gender}, </if>
+            <if test="phone != null"> phone = #{phone}, </if>
+            <if test="job != null"> job = #{job}, </if>
+            <if test="salary != null"> salary = #{salary}, </if>
+            <if test="image != null"> image = #{image}, </if>
+            <if test="entryDate != null"> entry_date = #{entryDate}, </if>
+            <if test="deptId != null"> dept_id = #{deptId}, </if> update_time = #{updateTime} </set>
+        WHERE id = #{id} </update>
 
-    <delete id="deleteByIds">
-        delete from emp where id in
-        <foreach collection="ids" item="id" separator="," open="(" close=")">
-            #{id}
+    <delete id="deleteByIds"> delete from emp where id in <foreach collection="ids" item="id"
+            separator="," open="(" close=")"> #{id}
         </foreach>
     </delete>
 
-    <delete id="deleteByEmpIds"> 
-        delete from emp_expr where emp_id in 
-        <foreach collection="empIds" item="empId" separator="," open="(" close=")">
-            #{empId}
+    <delete id="deleteByEmpIds"> delete from emp_expr where emp_id in <foreach collection="empIds"
+            item="empId" separator="," open="(" close=")"> #{empId}
         </foreach>
     </delete>
 
-    <select id="list" resultType="com.sanctusdei.pojo.Emp">
-        SELECT e.*,
-            d.name AS deptName
-        FROM emp e
-        LEFT JOIN dept d ON e.dept_id = d.id
-        <where>
-            <if test="name != null and name.trim() != ''">
-                e.name LIKE CONCAT('%', #{name}, '%')
-            </if>
-            <if test="gender != null">
-                AND e.gender = #{gender}
-            </if>
-            <if test=" begin != null and end != null">
-                AND e.entry_date BETWEEN #{begin} AND #{end}
-            </if>
+    <select id="list" resultType="com.sanctusdei.pojo.Emp"> SELECT e.*, d.name AS deptName FROM emp
+        e LEFT JOIN dept d ON e.dept_id = d.id <where>
+            <if test="name != null and name.trim() != ''"> e.name LIKE CONCAT('%', #{name}, '%') </if>
+            <if test="gender != null"> AND e.gender = #{gender} </if>
+            <if test=" begin != null and end != null"> AND e.entry_date BETWEEN #{begin} AND #{end} </if>
         </where>
-
-        ORDER BY e.update_time DESC
-    </select>
+        ORDER BY e.update_time DESC </select>
 
     <resultMap id="empResultMap" type="com.sanctusdei.pojo.Emp">
         <id column="id" property="id" />
-        <result column="username" property="username"/>
-        <result column="password" property="password"/>
-        <result column="name" property="name"/>
-        <result column="gender" property="gender"/>
-        <result column="phone" property="phone"/>
+        <result column="username" property="username" />
+        <result column="password" property="password" />
+        <result column="name" property="name" />
+        <result column="gender" property="gender" />
+        <result column="phone" property="phone" />
         <result column="job" property="job" />
-        <result column="salary" property="salary"/>
-        <result column="image" property="image"/>
-        <result column="entry_date" property="entryDate"/>
+        <result column="salary" property="salary" />
+        <result column="image" property="image" />
+        <result column="entry_date" property="entryDate" />
         <result column="dept_id" property="deptId" />
-        <result column="create_time" property="createTime"/>
-        <result column="update_time" property="updateTime"/>
+        <result column="create_time" property="createTime" />
+        <result column="update_time" property="updateTime" />
 
         <!--封装工作经历信息-->
         <collection property="exprList" ofType="com.sanctusdei.pojo.EmpExpr">
 
-            <id column="ee_id" property="id"/>
-            <result column="ee_empid" property="empId"/>
-            <result column="ee_begin" property="begin"/>
-            <result column="ee_end" property="end"/>
-            <result column="ee_company" property="company"/>
-            <result column="ee_job" property="job"/>
+            <id column="ee_id" property="id" />
+            <result column="ee_empid" property="empId" />
+            <result column="ee_begin" property="begin" />
+            <result column="ee_end" property="end" />
+            <result column="ee_company" property="company" />
+            <result column="ee_job" property="job" />
 
         </collection>
 
     </resultMap>
 
-    <select id="getById" resultMap="empResultMap">
-        SELECT e.*,
-            ee.id ee_id,
-            ee.emp_id ee_empid,
-            ee.begin ee_begin,
-            ee.end ee_end,
-            ee.company ee_company,
-            ee.job ee_job
-        FROM emp e
-        LEFT JOIN tlias.emp_expr ee ON e.id = ee.emp_id
-        WHERE e.id = #{id};
+    <select id="getById" resultMap="empResultMap"> SELECT e.*, ee.id ee_id, ee.emp_id ee_empid,
+        ee.begin ee_begin, ee.end ee_end, ee.company ee_company, ee.job ee_job FROM emp e LEFT JOIN
+        tlias.emp_expr ee ON e.id = ee.emp_id WHERE e.id = #{id}; </select>
+    <select id="countEmpJobData" resultType="java.util.Map">
+        SELECT
+            CASE job
+                WHEN 1 THEN '班主任'
+                WHEN 2 THEN '讲师'
+                WHEN 3 THEN '学工主管'
+                WHEN 4 THEN '教研主管'
+                WHEN 5 THEN '咨询师'
+                ELSE '其他'
+            END AS jobName,
+            COUNT(*) AS num
+            FROM emp
+        GROUP BY jobName
+        ORDER BY num
     </select>
+
 
 </mapper>
