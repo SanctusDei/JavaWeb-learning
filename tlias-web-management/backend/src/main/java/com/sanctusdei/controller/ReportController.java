@@ -9,6 +9,9 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.List;
+import java.util.Map;
+
 @Slf4j
 @RestController
 @RequestMapping("/report")
@@ -22,6 +25,15 @@ public class ReportController {
         log.info("统计各职位的人员的数量");
         JobOption jobOption = reportService.getEmpJobData();
         return Result.success(jobOption);
+    }
+
+    /// 统计不同性别员工数量
+    /// @return
+    @GetMapping("/empGenderData")
+    public Result getEmpGenderData() {
+        log.info("统计员工性别信息");
+        List<Map<String, Object>> genderList = reportService.getEmpGenderData();
+        return Result.success(genderList);
     }
 
 

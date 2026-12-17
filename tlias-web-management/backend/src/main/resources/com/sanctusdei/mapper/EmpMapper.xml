@@ -86,5 +86,21 @@
         ORDER BY num
     </select>
 
+    <select id="countEmpGenderData" resultType="java.util.Map">
+     SELECT
+         CASE gender
+             WHEN 1 THEN '男性'
+             WHEN 2 THEN '女性'
+             ELSE '未知'
+         END AS name,
+         COUNT(*) AS value
+     FROM emp
+     GROUP BY
+         CASE gender
+             WHEN 1 THEN '男性'
+             WHEN 2 THEN '女性'
+             ELSE '未知'
+         END
+    </select>
 
 </mapper>
