@@ -1,11 +1,10 @@
 package com.sanctusdei.service;
 
 import com.sanctusdei.pojo.Emp;
+import com.sanctusdei.pojo.EmpOptionVO;
 import com.sanctusdei.pojo.EmpQueryParam;
 import com.sanctusdei.pojo.PageResult;
-import org.springframework.format.annotation.DateTimeFormat;
 
-import java.time.LocalDate;
 import java.util.List;
 
 
@@ -41,4 +40,6 @@ public interface EmpService {
     /// 更新员工
     /// @param emp 更新的员工信息
     void update(Emp emp);
+
+    List<EmpOptionVO> list();
 }

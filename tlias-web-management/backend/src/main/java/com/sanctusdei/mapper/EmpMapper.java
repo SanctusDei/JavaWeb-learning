@@ -1,6 +1,7 @@
 package com.sanctusdei.mapper;
 
 import com.sanctusdei.pojo.Emp;
+import com.sanctusdei.pojo.EmpOptionVO;
 import com.sanctusdei.pojo.EmpQueryParam;
 import org.apache.ibatis.annotations.Mapper;
 
@@ -61,4 +62,9 @@ public interface EmpMapper {
     /// 统计员工性别信息
     /// @return
     List<Map<String, Object>> countEmpGenderData();
+
+    /// 查询所有员工
+    ///
+    /// @return
+    List<EmpOptionVO> findAll();
 }

@@ -1,9 +1,12 @@
 package com.sanctusdei.service;
 
+import com.sanctusdei.pojo.Emp;
 import com.sanctusdei.pojo.EmpLog;
 
-public interface EmpLogService {
+import java.util.List;
 
-    public void insertLog(EmpLog empLog);
+public interface EmpLogService  {
+
+    void insertLog(EmpLog empLog);
 
 }

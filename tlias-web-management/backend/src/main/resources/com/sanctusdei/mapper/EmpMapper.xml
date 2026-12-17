@@ -103,4 +103,13 @@
          END
     </select>
 
+    <select id="findAll" resultType="com.sanctusdei.pojo.EmpOptionVO">
+        SELECT
+            id,
+            name
+        FROM emp
+        ORDER BY id
+    </select>
+
+
 </mapper>
