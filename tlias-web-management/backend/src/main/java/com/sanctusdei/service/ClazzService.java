@@ -9,4 +9,5 @@ public interface ClazzService {
     /// 分页获取符合条件的课程信息
     PageResult<Clazz> page(ClazzQueryParam clazzQueryParam);
 
+    void add(Clazz clazz);
 }

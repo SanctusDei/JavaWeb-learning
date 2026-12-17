@@ -12,4 +12,5 @@ public interface ClazzMapper {
     /// 分页条件展示课程信息
     List<Clazz> list(ClazzQueryParam clazzQueryParam);
 
+    void add(Clazz clazz);
 }

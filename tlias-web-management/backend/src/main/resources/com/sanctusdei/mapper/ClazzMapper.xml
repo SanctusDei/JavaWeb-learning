@@ -3,7 +3,7 @@
 
 <mapper namespace="com.sanctusdei.mapper.ClazzMapper">
 
-    <!-- 班级分页条件查询 -->
+       <!-- 班级分页条件查询 -->
     <select id="list" resultType="com.sanctusdei.pojo.Clazz">
         SELECT
             c.*,
@@ -29,4 +29,27 @@
         ORDER BY c.update_time DESC, c.id DESC
     </select>
 
+    <!-- 新增班级 -->
+    <insert id="add" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO clazz (
+            name,
+            room,
+            begin_date,
+            end_date,
+            master_id,
+            subject,
+            create_time,
+            update_time
+        )
+        VALUES (
+            #{name},
+            #{room},
+            #{beginDate},
+            #{endDate},
+            #{masterId},
+            #{subject},
+            #{createTime},
+            #{updateTime}
+        )
+    </insert>
 </mapper>
