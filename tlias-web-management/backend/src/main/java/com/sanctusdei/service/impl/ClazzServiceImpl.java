@@ -7,6 +7,7 @@ import com.sanctusdei.exception.BusinessException;
 import com.sanctusdei.mapper.ClazzMapper;
 import com.sanctusdei.mapper.StudentMapper;
 import com.sanctusdei.pojo.Clazz;
+import com.sanctusdei.pojo.ClazzOptionVO;
 import com.sanctusdei.pojo.ClazzQueryParam;
 import com.sanctusdei.pojo.PageResult;
 import com.sanctusdei.service.ClazzService;
@@ -34,7 +35,7 @@ public class ClazzServiceImpl implements ClazzService {
         PageHelper.startPage(clazzQueryParam.getPage(), clazzQueryParam.getPageSize());
 
         // 执行分页查询
-        List<Clazz> clazzList = clazzMapper.list(clazzQueryParam);
+        List<Clazz> clazzList = clazzMapper.page(clazzQueryParam);
 
         // 封装分页信息
         PageInfo<Clazz> pageInfo = new PageInfo<>(clazzList);
@@ -86,7 +87,10 @@ public class ClazzServiceImpl implements ClazzService {
         clazzMapper.deleteById(id);
     }
 
-
+    @Override
+    public List<ClazzOptionVO> list() {
+        return clazzMapper.list();
+    }
 
 
 }

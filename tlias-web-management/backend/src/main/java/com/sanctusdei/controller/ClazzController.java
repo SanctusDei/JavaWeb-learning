@@ -1,14 +1,13 @@
 package com.sanctusdei.controller;
 
 import ch.qos.logback.core.pattern.util.RegularEscapeUtil;
-import com.sanctusdei.pojo.Clazz;
-import com.sanctusdei.pojo.ClazzQueryParam;
-import com.sanctusdei.pojo.PageResult;
-import com.sanctusdei.pojo.Result;
+import com.sanctusdei.pojo.*;
 import com.sanctusdei.service.ClazzService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @Slf4j
 @RequestMapping("/clazzs")
@@ -55,5 +54,16 @@ public class ClazzController {
         log.info("删除课程");
         clazzService.delete(id);
         return Result.success();
+    }
+
+    @GetMapping("/list")
+    public Result list() {
+
+        log.info("查询所有班级");
+
+        List<ClazzOptionVO> clazzOptionVOList = clazzService.list();
+
+        return Result.success(clazzOptionVOList);
+
     }
 }

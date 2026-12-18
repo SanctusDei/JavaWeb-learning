@@ -1,8 +1,11 @@
 package com.sanctusdei.service;
 
 import com.sanctusdei.pojo.Clazz;
+import com.sanctusdei.pojo.ClazzOptionVO;
 import com.sanctusdei.pojo.ClazzQueryParam;
 import com.sanctusdei.pojo.PageResult;
+
+import java.util.List;
 
 public interface ClazzService {
 
@@ -20,4 +23,8 @@ public interface ClazzService {
 
     /// 删除课程
     void delete(Integer id);
+
+    /// 查询所有课程
+    List<ClazzOptionVO> list();
+
 }
