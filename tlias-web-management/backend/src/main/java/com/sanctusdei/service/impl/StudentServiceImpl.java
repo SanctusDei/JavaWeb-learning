@@ -11,6 +11,7 @@ import com.sanctusdei.service.StudentService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Service
@@ -18,6 +19,17 @@ public class StudentServiceImpl implements StudentService {
 
     @Autowired
     private StudentMapper studentMapper;
+
+    /** 添加学员
+     * @param student 学员信息
+     */
+    @Override
+    public void add(Student student) {
+
+        student.setCreateTime(LocalDateTime.now());
+        student.setUpdateTime(LocalDateTime.now());
+        studentMapper.add(student);
+    }
 
     /**分页查询学员
      * @param studentQueryParam 查询参数

@@ -12,4 +12,6 @@ public interface StudentMapper {
     Integer countByClazzId(Integer clazzId);
 
     List<Student> page(StudentQueryParam studentQueryParam);
+
+    void add(Student student);
 }

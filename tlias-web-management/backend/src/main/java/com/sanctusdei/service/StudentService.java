@@ -6,6 +6,8 @@ import com.sanctusdei.pojo.StudentQueryParam;
 
 public interface StudentService {
 
+    void add(Student student);
+
     PageResult<Student> page(StudentQueryParam studentQueryParam);
 
 }
