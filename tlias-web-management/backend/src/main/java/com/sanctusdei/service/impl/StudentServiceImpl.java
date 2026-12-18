@@ -11,6 +11,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Service
 public class StudentServiceImpl implements StudentService {
@@ -54,4 +55,26 @@ public class StudentServiceImpl implements StudentService {
        return studentMapper.getStudentById(id);
 
     }
+
+    @Override
+    public void update(Student student) {
+
+        student.setUpdateTime(LocalDateTime.now());
+        studentMapper.updateById(student);
+
+    }
+
+    @Override
+    public void delete(List<Integer> ids) {
+
+        if (ids == null || ids.isEmpty()) {
+
+            return;
+
+        }
+
+        studentMapper.deleteByIds(ids);
+
+    }
+
 }

@@ -16,4 +16,8 @@ public interface StudentMapper {
     void add(Student student);
 
     Student getStudentById(Integer id);
+
+    void updateById(Student student);
+
+    void deleteByIds(List<Integer> ids);
 }

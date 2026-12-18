@@ -34,31 +34,81 @@
         )
     </insert>
 
+    <update id="updateById">
+         UPDATE student
+         <set>
+             <if test="name != null">
+                 name = #{name},
+             </if>
+             <if test="no != null">
+                 no = #{no},
+             </if>
+             <if test="gender != null">
+                 gender = #{gender},
+             </if>
+             <if test="phone != null">
+                 phone = #{phone},
+             </if>
+             <if test="degree != null">
+                 degree = #{degree},
+             </if>
+             <if test="idCard != null">
+                 id_card = #{idCard},
+             </if>
+             <if test="isCollege != null">
+                 is_college = #{isCollege},
+             </if>
+             <if test="address != null">
+                 address = #{address},
+             </if>
+             <if test="graduationDate != null">
+                 graduation_date = #{graduationDate},
+             </if>
+             <if test="clazzId != null">
+                 clazz_id = #{clazzId},
+             </if>
+             update_time = #{updateTime}
+         </set>
+         WHERE id = #{id}
+    </update>
+
+    <delete id="deleteByIds">
+        DELETE FROM student
+        WHERE id IN
+        <foreach collection="ids"
+                 item="id"
+                 open="("
+                 separator=","
+                 close=")">
+            #{id}
+        </foreach>
+    </delete>
+
     <select id="countByClazzId" resultType="java.lang.Integer">
         SELECT COUNT(*) FROM student WHERE clazz_id = #{clazzid}
     </select>
 
     <select id="page" resultType="com.sanctusdei.pojo.entity.Student">
-    SELECT s.*, c.name AS clazz_name
-    FROM student s
-    LEFT JOIN clazz c ON s.clazz_id = c.id
+        SELECT s.*, c.name AS clazz_name
+        FROM student s
+        LEFT JOIN clazz c ON s.clazz_id = c.id
 
-    <where>
-        <if test="name != null and name != ''">
-            AND s.name LIKE CONCAT('%', #{name}, '%')
-        </if>
+        <where>
+            <if test="name != null and name != ''">
+                AND s.name LIKE CONCAT('%', #{name}, '%')
+            </if>
 
-        <if test="degree != null">
-            AND s.degree = #{degree}
-        </if>
+            <if test="degree != null">
+                AND s.degree = #{degree}
+            </if>
 
-        <if test="clazzId != null">
-            AND s.clazz_id = #{clazzId}
-        </if>
-    </where>
+            <if test="clazzId != null">
+                AND s.clazz_id = #{clazzId}
+            </if>
+        </where>
 
-    ORDER BY s.update_time DESC, s.id DESC
-</select>
+        ORDER BY s.update_time DESC, s.id DESC
+    </select>
 
     <select id="getStudentById" resultType="com.sanctusdei.pojo.entity.Student">
         SELECT * FROM student
