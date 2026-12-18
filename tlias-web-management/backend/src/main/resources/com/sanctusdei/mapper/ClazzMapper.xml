@@ -3,7 +3,37 @@
 
 <mapper namespace="com.sanctusdei.mapper.ClazzMapper">
 
-       <!-- 班级分页条件查询 -->
+    <update id="updateById">
+        UPDATE clazz
+        <set>
+            <if test="name != null">
+                name = #{name},
+            </if>
+            <if test="room != null">
+                room = #{room},
+            </if>
+            <if test="beginDate != null">
+                begin_date = #{beginDate},
+            </if>
+            <if test="endDate != null">
+                end_date = #{endDate},
+            </if>
+            <if test="masterId != null">
+                master_id = #{masterId},
+            </if>
+            <if test="subject != null">
+                subject = #{subject},
+            </if>
+            update_time = NOW()
+        </set>
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById">
+        DELETE FROM clazz WHERE id = #{id}
+    </delete>
+
+    <!-- 班级分页条件查询 -->
     <select id="list" resultType="com.sanctusdei.pojo.Clazz">
         SELECT
             c.*,
@@ -52,4 +82,18 @@
             #{updateTime}
         )
     </insert>
+
+    <select id="getClazzById" resultType="com.sanctusdei.pojo.Clazz">
+        SELECT id,
+               name,
+               room,
+               begin_date,
+               end_date,
+               master_id,
+               subject,
+               create_time,
+               update_time
+        FROM clazz
+        WHERE id = #{id}
+    </select>
 </mapper>

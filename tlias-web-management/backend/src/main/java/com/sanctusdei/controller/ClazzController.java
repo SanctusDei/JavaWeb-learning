@@ -1,5 +1,6 @@
 package com.sanctusdei.controller;
 
+import ch.qos.logback.core.pattern.util.RegularEscapeUtil;
 import com.sanctusdei.pojo.Clazz;
 import com.sanctusdei.pojo.ClazzQueryParam;
 import com.sanctusdei.pojo.PageResult;
@@ -33,4 +34,26 @@ public class ClazzController {
 
     }
 
+    @GetMapping("/{id}")
+    public Result getClazzById(@PathVariable Integer id) {
+
+        log.info("更具ID获取课程信息");
+        Clazz clazz = clazzService.getClazzById(id);
+        return Result.success(clazz);
+
+    }
+
+    @PutMapping
+    public Result update(@RequestBody Clazz clazz) {
+        log.info("修改课程信息");
+        clazzService.update(clazz);
+        return Result.success();
+    }
+
+    @DeleteMapping("/{id}")
+    public Result delete(@PathVariable Integer id) {
+        log.info("删除课程");
+        clazzService.delete(id);
+        return Result.success();
+    }
 }

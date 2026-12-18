@@ -9,5 +9,15 @@ public interface ClazzService {
     /// 分页获取符合条件的课程信息
     PageResult<Clazz> page(ClazzQueryParam clazzQueryParam);
 
+    /// 添加课程
     void add(Clazz clazz);
+
+    /// 根据ID获取课程信息
+    Clazz getClazzById(Integer id);
+
+    /// 修改课程信息
+    void update(Clazz clazz);
+
+    /// 删除课程
+    void delete(Integer id);
 }

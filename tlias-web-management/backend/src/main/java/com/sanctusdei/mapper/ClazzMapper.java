@@ -13,4 +13,11 @@ public interface ClazzMapper {
     List<Clazz> list(ClazzQueryParam clazzQueryParam);
 
     void add(Clazz clazz);
+
+    Clazz getClazzById(Integer id);
+
+    void updateById(Clazz clazz);
+
+    void deleteById(Integer id);
+
 }
