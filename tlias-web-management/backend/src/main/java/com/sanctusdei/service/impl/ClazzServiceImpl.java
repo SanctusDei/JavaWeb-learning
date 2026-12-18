@@ -66,7 +66,6 @@ public class ClazzServiceImpl implements ClazzService {
         //1. 根据ID修改员工基本信息
         clazz.setUpdateTime(LocalDateTime.now());
         clazzMapper.updateById(clazz);
-
     }
 
     @Override
