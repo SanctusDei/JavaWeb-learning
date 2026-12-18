@@ -1,7 +1,7 @@
 package com.sanctusdei.service.impl;
 
 import com.sanctusdei.mapper.EmpMapper;
-import com.sanctusdei.pojo.JobOption;
+import com.sanctusdei.pojo.vo.JobOptionVO;
 import com.sanctusdei.service.ReportService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -16,7 +16,7 @@ public class ReportServiceImpl implements ReportService {
     private EmpMapper empMapper;
 
     @Override
-    public JobOption getEmpJobData() {
+    public JobOptionVO getEmpJobData() {
 
         List<Map<String, Object>> list = empMapper.countEmpJobData();
 
@@ -28,7 +28,7 @@ public class ReportServiceImpl implements ReportService {
                 .map(item -> item.get("num"))
                 .toList();
 
-        return new JobOption(jobList, dataList);
+        return new JobOptionVO(jobList, dataList);
     }
 
     @Override

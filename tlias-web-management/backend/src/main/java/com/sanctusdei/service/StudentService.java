@@ -1,8 +1,8 @@
 package com.sanctusdei.service;
 
-import com.sanctusdei.pojo.PageResult;
-import com.sanctusdei.pojo.Student;
-import com.sanctusdei.pojo.StudentQueryParam;
+import com.sanctusdei.common.PageResult;
+import com.sanctusdei.pojo.entity.Student;
+import com.sanctusdei.pojo.dto.StudentQueryParam;
 
 public interface StudentService {
 
@@ -10,4 +10,5 @@ public interface StudentService {
 
     PageResult<Student> page(StudentQueryParam studentQueryParam);
 
+    Student getStudentById(Integer id);
 }

@@ -1,4 +1,4 @@
-package com.sanctusdei.pojo;
+package com.sanctusdei.pojo.dto;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;

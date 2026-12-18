@@ -1,8 +1,8 @@
 package com.sanctusdei.mapper;
 
-import com.sanctusdei.pojo.Emp;
-import com.sanctusdei.pojo.EmpOptionVO;
-import com.sanctusdei.pojo.EmpQueryParam;
+import com.sanctusdei.pojo.entity.Emp;
+import com.sanctusdei.pojo.vo.EmpOptionVO;
+import com.sanctusdei.pojo.dto.EmpQueryParam;
 import org.apache.ibatis.annotations.Mapper;
 
 import java.util.List;

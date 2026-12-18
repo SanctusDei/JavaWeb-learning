@@ -1,4 +1,4 @@
-package com.sanctusdei.pojo;
+package com.sanctusdei.common;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -6,12 +6,16 @@ import lombok.NoArgsConstructor;
 
 import java.util.List;
 
+/**
+ *
+ * 分页结果封装类
+ * */
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-public class JobOption {
+public class PageResult<T> {
 
-    private List jobList;
-    private List dataList;
+    private Long total;
+    private List<T> rows;
 
 }

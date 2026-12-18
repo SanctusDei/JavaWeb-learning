@@ -1,8 +1,8 @@
 package com.sanctusdei.mapper;
 
-import com.sanctusdei.pojo.Clazz;
-import com.sanctusdei.pojo.ClazzOptionVO;
-import com.sanctusdei.pojo.ClazzQueryParam;
+import com.sanctusdei.pojo.entity.Clazz;
+import com.sanctusdei.pojo.vo.ClazzOptionVO;
+import com.sanctusdei.pojo.dto.ClazzQueryParam;
 import org.apache.ibatis.annotations.Mapper;
 
 import java.util.List;

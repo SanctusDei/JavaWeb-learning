@@ -1,18 +1,16 @@
 package com.sanctusdei.service.impl;
 
-import com.github.pagehelper.Page;
 import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
 import com.sanctusdei.mapper.StudentMapper;
-import com.sanctusdei.pojo.PageResult;
-import com.sanctusdei.pojo.Student;
-import com.sanctusdei.pojo.StudentQueryParam;
+import com.sanctusdei.common.PageResult;
+import com.sanctusdei.pojo.entity.Student;
+import com.sanctusdei.pojo.dto.StudentQueryParam;
 import com.sanctusdei.service.StudentService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
-import java.util.List;
 
 @Service
 public class StudentServiceImpl implements StudentService {
@@ -47,6 +45,13 @@ public class StudentServiceImpl implements StudentService {
                 pageInfo.getTotal(),
                 pageInfo.getList()
             );
+
+    }
+
+    @Override
+    public Student getStudentById(Integer id) {
+
+       return studentMapper.getStudentById(id);
 
     }
 }

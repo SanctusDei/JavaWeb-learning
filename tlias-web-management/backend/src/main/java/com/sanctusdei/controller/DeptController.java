@@ -1,6 +1,6 @@
 package com.sanctusdei.controller;
-import com.sanctusdei.pojo.Dept;
-import com.sanctusdei.pojo.Result;
+import com.sanctusdei.pojo.entity.Dept;
+import com.sanctusdei.common.Result;
 import com.sanctusdei.service.DeptService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;

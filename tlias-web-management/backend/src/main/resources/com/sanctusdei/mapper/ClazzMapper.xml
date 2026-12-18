@@ -34,7 +34,7 @@
     </delete>
 
     <!-- 班级分页条件查询 -->
-    <select id="page" resultType="com.sanctusdei.pojo.Clazz">
+    <select id="page" resultType="com.sanctusdei.pojo.entity.Clazz">
         SELECT
             c.*,
             e.name AS masterName,
@@ -83,7 +83,7 @@
         )
     </insert>
 
-    <select id="getClazzById" resultType="com.sanctusdei.pojo.Clazz">
+    <select id="getClazzById" resultType="com.sanctusdei.pojo.entity.Clazz">
         SELECT id,
                name,
                room,
@@ -97,7 +97,7 @@
         WHERE id = #{id}
     </select>
 
-    <select id="list" resultType="com.sanctusdei.pojo.ClazzOptionVO">
+    <select id="list" resultType="com.sanctusdei.pojo.vo.ClazzOptionVO">
         SELECT id, name FROM clazz
     </select>
 </mapper>

@@ -30,7 +30,7 @@
         </foreach>
     </delete>
 
-    <select id="list" resultType="com.sanctusdei.pojo.Emp"> SELECT e.*, d.name AS deptName FROM emp
+    <select id="list" resultType="com.sanctusdei.pojo.entity.Emp"> SELECT e.*, d.name AS deptName FROM emp
         e LEFT JOIN dept d ON e.dept_id = d.id <where>
             <if test="name != null and name.trim() != ''"> e.name LIKE CONCAT('%', #{name}, '%') </if>
             <if test="gender != null"> AND e.gender = #{gender} </if>
@@ -38,7 +38,7 @@
         </where>
         ORDER BY e.update_time DESC </select>
 
-    <resultMap id="empResultMap" type="com.sanctusdei.pojo.Emp">
+    <resultMap id="empResultMap" type="com.sanctusdei.pojo.entity.Emp">
         <id column="id" property="id" />
         <result column="username" property="username" />
         <result column="password" property="password" />
@@ -54,7 +54,7 @@
         <result column="update_time" property="updateTime" />
 
         <!--封装工作经历信息-->
-        <collection property="exprList" ofType="com.sanctusdei.pojo.EmpExpr">
+        <collection property="exprList" ofType="com.sanctusdei.pojo.entity.EmpExpr">
 
             <id column="ee_id" property="id" />
             <result column="ee_empid" property="empId" />
@@ -103,7 +103,7 @@
          END
     </select>
 
-    <select id="findAll" resultType="com.sanctusdei.pojo.EmpOptionVO">
+    <select id="findAll" resultType="com.sanctusdei.pojo.vo.EmpOptionVO">
         SELECT
             id,
             name

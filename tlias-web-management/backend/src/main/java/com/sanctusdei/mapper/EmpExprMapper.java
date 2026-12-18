@@ -1,7 +1,6 @@
 package com.sanctusdei.mapper;
 
-import com.sanctusdei.pojo.Emp;
-import com.sanctusdei.pojo.EmpExpr;
+import com.sanctusdei.pojo.entity.EmpExpr;
 import org.apache.ibatis.annotations.Mapper;
 
 import java.util.List;

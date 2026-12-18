@@ -1,21 +1,19 @@
 package com.sanctusdei.service.impl;
 
-import com.github.pagehelper.Page;
 import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
 import com.sanctusdei.exception.BusinessException;
 import com.sanctusdei.mapper.ClazzMapper;
 import com.sanctusdei.mapper.StudentMapper;
-import com.sanctusdei.pojo.Clazz;
-import com.sanctusdei.pojo.ClazzOptionVO;
-import com.sanctusdei.pojo.ClazzQueryParam;
-import com.sanctusdei.pojo.PageResult;
+import com.sanctusdei.pojo.entity.Clazz;
+import com.sanctusdei.pojo.vo.ClazzOptionVO;
+import com.sanctusdei.pojo.dto.ClazzQueryParam;
+import com.sanctusdei.common.PageResult;
 import com.sanctusdei.service.ClazzService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import javax.print.DocFlavor;
 import java.time.LocalDateTime;
 import java.util.List;
 

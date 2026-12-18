@@ -1,6 +1,6 @@
 package com.sanctusdei.service;
 
-import com.sanctusdei.pojo.Dept;
+import com.sanctusdei.pojo.entity.Dept;
 
 import java.util.List;
 

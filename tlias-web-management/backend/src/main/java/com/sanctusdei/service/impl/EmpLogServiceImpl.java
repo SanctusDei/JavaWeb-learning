@@ -1,7 +1,7 @@
 package com.sanctusdei.service.impl;
 
 import com.sanctusdei.mapper.EmpLogMapper;
-import com.sanctusdei.pojo.EmpLog;
+import com.sanctusdei.pojo.entity.EmpLog;
 import com.sanctusdei.service.EmpLogService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;

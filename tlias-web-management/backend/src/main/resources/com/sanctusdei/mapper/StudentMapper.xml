@@ -38,7 +38,7 @@
         SELECT COUNT(*) FROM student WHERE clazz_id = #{clazzid}
     </select>
 
-    <select id="page" resultType="com.sanctusdei.pojo.Student">
+    <select id="page" resultType="com.sanctusdei.pojo.entity.Student">
     SELECT s.*, c.name AS clazz_name
     FROM student s
     LEFT JOIN clazz c ON s.clazz_id = c.id
@@ -59,6 +59,13 @@
 
     ORDER BY s.update_time DESC, s.id DESC
 </select>
+
+    <select id="getStudentById" resultType="com.sanctusdei.pojo.entity.Student">
+        SELECT * FROM student
+        WHERE id = #{id}
+    </select>
+
+
 
 
 </mapper>

@@ -1,7 +1,7 @@
 package com.sanctusdei.controller;
 
-import com.sanctusdei.pojo.JobOption;
-import com.sanctusdei.pojo.Result;
+import com.sanctusdei.pojo.vo.JobOptionVO;
+import com.sanctusdei.common.Result;
 import com.sanctusdei.service.ReportService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -23,8 +23,8 @@ public class ReportController {
     @GetMapping("/empJobData")
     public Result getEmpJobData() {
         log.info("统计各职位的人员的数量");
-        JobOption jobOption = reportService.getEmpJobData();
-        return Result.success(jobOption);
+        JobOptionVO jobOptionVO = reportService.getEmpJobData();
+        return Result.success(jobOptionVO);
     }
 
     /// 统计不同性别员工数量

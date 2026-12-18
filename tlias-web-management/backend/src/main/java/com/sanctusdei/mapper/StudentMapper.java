@@ -1,7 +1,7 @@
 package com.sanctusdei.mapper;
 
-import com.sanctusdei.pojo.Student;
-import com.sanctusdei.pojo.StudentQueryParam;
+import com.sanctusdei.pojo.entity.Student;
+import com.sanctusdei.pojo.dto.StudentQueryParam;
 import org.apache.ibatis.annotations.Mapper;
 
 import java.util.List;
@@ -14,4 +14,6 @@ public interface StudentMapper {
     List<Student> page(StudentQueryParam studentQueryParam);
 
     void add(Student student);
+
+    Student getStudentById(Integer id);
 }

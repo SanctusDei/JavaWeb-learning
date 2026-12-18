@@ -1,9 +1,9 @@
 package com.sanctusdei.service;
 
-import com.sanctusdei.pojo.Emp;
-import com.sanctusdei.pojo.EmpOptionVO;
-import com.sanctusdei.pojo.EmpQueryParam;
-import com.sanctusdei.pojo.PageResult;
+import com.sanctusdei.pojo.entity.Emp;
+import com.sanctusdei.pojo.vo.EmpOptionVO;
+import com.sanctusdei.pojo.dto.EmpQueryParam;
+import com.sanctusdei.common.PageResult;
 
 import java.util.List;
 

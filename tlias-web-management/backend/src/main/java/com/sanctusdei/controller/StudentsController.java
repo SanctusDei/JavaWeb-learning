@@ -1,11 +1,10 @@
 package com.sanctusdei.controller;
 
-import com.sanctusdei.pojo.PageResult;
-import com.sanctusdei.pojo.Result;
-import com.sanctusdei.pojo.Student;
-import com.sanctusdei.pojo.StudentQueryParam;
+import com.sanctusdei.common.PageResult;
+import com.sanctusdei.common.Result;
+import com.sanctusdei.pojo.entity.Student;
+import com.sanctusdei.pojo.dto.StudentQueryParam;
 import com.sanctusdei.service.StudentService;
-import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
@@ -33,5 +32,14 @@ public class StudentsController {
         log.info("添加学员");
         studentService.add(student);
         return Result.success();
+    }
+
+    @GetMapping("/{id}")
+    public Result getStudentById(@PathVariable Integer id) {
+
+        log.info("根据ID查询学员信息");
+        Student student =  studentService.getStudentById(id);
+        return Result.success(student);
+
     }
 }

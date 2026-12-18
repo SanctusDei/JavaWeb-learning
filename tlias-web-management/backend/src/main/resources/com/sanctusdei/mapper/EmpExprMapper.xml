@@ -8,7 +8,7 @@
         #{expr.end}, #{expr.company}, #{expr.job}) </foreach>
     </insert>
 
-    <select id="findAll" resultType="com.sanctusdei.pojo.Emp">
+    <select id="findAll" resultType="com.sanctusdei.pojo.entity.Emp">
 
     </select>
 

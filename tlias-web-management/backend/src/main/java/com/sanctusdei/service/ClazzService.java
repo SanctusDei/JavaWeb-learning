@@ -1,9 +1,9 @@
 package com.sanctusdei.service;
 
-import com.sanctusdei.pojo.Clazz;
-import com.sanctusdei.pojo.ClazzOptionVO;
-import com.sanctusdei.pojo.ClazzQueryParam;
-import com.sanctusdei.pojo.PageResult;
+import com.sanctusdei.pojo.entity.Clazz;
+import com.sanctusdei.pojo.vo.ClazzOptionVO;
+import com.sanctusdei.pojo.dto.ClazzQueryParam;
+import com.sanctusdei.common.PageResult;
 
 import java.util.List;
 

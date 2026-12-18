@@ -1,7 +1,10 @@
 package com.sanctusdei.controller;
 
-import ch.qos.logback.core.pattern.util.RegularEscapeUtil;
-import com.sanctusdei.pojo.*;
+import com.sanctusdei.common.PageResult;
+import com.sanctusdei.common.Result;
+import com.sanctusdei.pojo.dto.ClazzQueryParam;
+import com.sanctusdei.pojo.entity.Clazz;
+import com.sanctusdei.pojo.vo.ClazzOptionVO;
 import com.sanctusdei.service.ClazzService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
