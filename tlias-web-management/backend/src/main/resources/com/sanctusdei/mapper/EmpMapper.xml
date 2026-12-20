@@ -111,5 +111,9 @@
         ORDER BY id
     </select>
 
+    <select id="getUsernameAndPassword" resultType="com.sanctusdei.pojo.entity.Emp">
+       SELECT  * FROM emp WHERE username = #{username} and password = #{password}
+    </select>
+
 
 </mapper>

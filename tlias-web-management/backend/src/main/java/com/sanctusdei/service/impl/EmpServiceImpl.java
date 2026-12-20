@@ -6,13 +6,16 @@ import com.sanctusdei.common.PageResult;
 import com.sanctusdei.mapper.EmpExprMapper;
 import com.sanctusdei.mapper.EmpMapper;
 import com.sanctusdei.pojo.dto.EmpQueryParam;
+import com.sanctusdei.pojo.dto.LoginRequest;
 import com.sanctusdei.pojo.entity.Emp;
 import com.sanctusdei.pojo.entity.EmpExpr;
 import com.sanctusdei.pojo.entity.EmpLog;
+import com.sanctusdei.pojo.entity.LoginInfo;
 import com.sanctusdei.pojo.vo.EmpOptionVO;
 import com.sanctusdei.service.EmpLogService;
 import com.sanctusdei.service.EmpService;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.ibatis.jdbc.Null;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -138,6 +141,17 @@ public class EmpServiceImpl implements EmpService {
     @Override
     public List<EmpOptionVO> list() {
         return empMapper.findAll();
+    }
+
+
+    @Override
+    public LoginInfo login(LoginRequest loginRequest) {
+        Emp empLogin = empMapper.getUsernameAndPassword(loginRequest);
+        if (empLogin != null) {
+            return new LoginInfo(empLogin.getId(), empLogin.getUsername(), empLogin.getName(), null);
+        }
+        return  null;
+
     }
 
 

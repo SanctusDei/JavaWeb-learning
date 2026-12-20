@@ -1,6 +1,8 @@
 package com.sanctusdei.service;
 
+import com.sanctusdei.pojo.dto.LoginRequest;
 import com.sanctusdei.pojo.entity.Emp;
+import com.sanctusdei.pojo.entity.LoginInfo;
 import com.sanctusdei.pojo.vo.EmpOptionVO;
 import com.sanctusdei.pojo.dto.EmpQueryParam;
 import com.sanctusdei.common.PageResult;
@@ -42,4 +44,6 @@ public interface EmpService {
     void update(Emp emp);
 
     List<EmpOptionVO> list();
+
+    LoginInfo login(LoginRequest loginRequest);
 }

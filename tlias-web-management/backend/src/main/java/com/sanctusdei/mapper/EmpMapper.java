@@ -1,5 +1,6 @@
 package com.sanctusdei.mapper;
 
+import com.sanctusdei.pojo.dto.LoginRequest;
 import com.sanctusdei.pojo.entity.Emp;
 import com.sanctusdei.pojo.vo.EmpOptionVO;
 import com.sanctusdei.pojo.dto.EmpQueryParam;
@@ -67,4 +68,6 @@ public interface EmpMapper {
     ///
     /// @return
     List<EmpOptionVO> findAll();
+
+    Emp getUsernameAndPassword(LoginRequest loginRequest);
 }
