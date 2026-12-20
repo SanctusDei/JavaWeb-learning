@@ -64,4 +64,13 @@ public class StudentsController {
         return Result.success();
 
     }
+
+    @PutMapping("/violation/{id}/{score}")
+    public Result updateVilationScore(@PathVariable Integer id,
+                                      @PathVariable Integer score) {
+        studentService.updateViolationScore(id, score);
+        return Result.success();
+    }
+
+
 }

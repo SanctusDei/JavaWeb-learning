@@ -72,6 +72,14 @@
          WHERE id = #{id}
     </update>
 
+    <update id="updateViolationScore">
+        UPDATE student
+        SET violation_count = violation_count + 1,
+            violation_score = violation_score + #{score},
+            update_time = NOW()
+        WHERE id = #{id}
+    </update>
+
     <delete id="deleteByIds">
         DELETE FROM student
         WHERE id IN
@@ -115,7 +123,31 @@
         WHERE id = #{id}
     </select>
 
+    <select id="countStudentDegreeData" resultType="java.util.Map">
+        SELECT
+            CASE degree
+                WHEN 1 THEN '初中'
+                WHEN 2 THEN '高中'
+                WHEN 3 THEN '大专'
+                WHEN 4 THEN '本科'
+                WHEN 5 THEN '硕士'
+                WHEN 6 THEN '博士'
+                ELSE '其他'
+                END AS name,
+            COUNT(*) AS value
+        FROM student
+        GROUP BY degree
+        ORDER BY degree
+    </select>
 
-
+    <select id="countStudentClazzData" resultType="java.util.Map">
+        SELECT
+            c.name AS name,
+            COUNT(s.id) AS value
+        FROM clazz c
+                 LEFT JOIN student s ON c.id = s.clazz_id
+        GROUP BY c.id, c.name
+        ORDER BY COUNT(s.id) DESC
+    </select>
 
 </mapper>

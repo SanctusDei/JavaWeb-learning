@@ -77,4 +77,11 @@ public class StudentServiceImpl implements StudentService {
 
     }
 
+    @Override
+    public void updateViolationScore(Integer id, Integer score) {
+
+        studentMapper.updateViolationScore(id, score);
+
+    }
+
 }

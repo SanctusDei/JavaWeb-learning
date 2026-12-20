@@ -17,4 +17,6 @@ public interface StudentService {
     void update(Student student);
 
     void delete(List<Integer> ids);
+
+    void updateViolationScore(Integer id, Integer score);
 }

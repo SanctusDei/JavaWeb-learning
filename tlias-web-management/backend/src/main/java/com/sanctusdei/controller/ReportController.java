@@ -2,6 +2,7 @@ package com.sanctusdei.controller;
 
 import com.sanctusdei.pojo.vo.JobOptionVO;
 import com.sanctusdei.common.Result;
+import com.sanctusdei.pojo.vo.StudentOptionVO;
 import com.sanctusdei.service.ReportService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -9,6 +10,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import javax.swing.*;
 import java.util.List;
 import java.util.Map;
 
@@ -36,5 +38,22 @@ public class ReportController {
         return Result.success(genderList);
     }
 
+    @GetMapping("/studentDegreeData")
+    public Result getStudentDegreeData() {
+
+        log.info("统计学员学历信息");
+        List<Map<String, Object>>  degreeList = reportService.getStudentDegreeData();
+        return Result.success(degreeList);
+
+    }
+
+    @GetMapping("/studentCountData")
+    public Result getStudentCountData() {
+
+        log.info("统计各课程的学员数量");
+        StudentOptionVO studentOptionVO = reportService.getStudentClazzData();
+        return Result.success(studentOptionVO);
+
+    }
 
 }
