@@ -22,6 +22,7 @@ public class LoginController {
 
     @PostMapping
     public Result login(@RequestBody LoginRequest loginRequest) {
+
         log.info("用户登陆请求");
         LoginInfo loginInfo = empService.login(loginRequest);
         return Result.success(loginInfo);

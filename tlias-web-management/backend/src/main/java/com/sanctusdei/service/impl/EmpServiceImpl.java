@@ -14,7 +14,9 @@ import com.sanctusdei.pojo.entity.LoginInfo;
 import com.sanctusdei.pojo.vo.EmpOptionVO;
 import com.sanctusdei.service.EmpLogService;
 import com.sanctusdei.service.EmpService;
+import com.sanctusdei.utils.JwtUtils;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.jdbc.Null;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -23,6 +25,7 @@ import org.springframework.util.CollectionUtils;
 
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Map;
 
 @Slf4j
 @Service
@@ -147,11 +150,23 @@ public class EmpServiceImpl implements EmpService {
     @Override
     public LoginInfo login(LoginRequest loginRequest) {
         Emp empLogin = empMapper.getUsernameAndPassword(loginRequest);
-        if (empLogin != null) {
-            return new LoginInfo(empLogin.getId(), empLogin.getUsername(), empLogin.getName(), null);
+        if (empLogin == null) {
+            return null;
         }
-        return  null;
 
+        Map<String, Object> claims = Map.of(
+                "id", empLogin.getId(),
+                "username", empLogin.getUsername()
+        );
+
+        String jwt = JwtUtils.generateJwt(claims);
+
+        return new LoginInfo(
+                empLogin.getId(),
+                empLogin.getUsername(),
+                empLogin.getName(),
+                jwt
+        );
     }
 
 
