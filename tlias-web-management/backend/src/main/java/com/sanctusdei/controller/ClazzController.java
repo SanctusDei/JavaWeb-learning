@@ -1,5 +1,6 @@
 package com.sanctusdei.controller;
 
+import com.sanctusdei.annotation.LogOperation;
 import com.sanctusdei.common.PageResult;
 import com.sanctusdei.common.Result;
 import com.sanctusdei.pojo.dto.ClazzQueryParam;
@@ -27,6 +28,7 @@ public class ClazzController {
         return Result.success(pageResult);
     }
 
+    @LogOperation
     @PostMapping
     public Result add(@RequestBody Clazz clazz) {
 

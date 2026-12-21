@@ -2,7 +2,9 @@ package com.sanctusdei.interceptor;
 
 
 import com.ctc.wstx.util.StringUtil;
+import com.sanctusdei.utils.CurrentHolder;
 import com.sanctusdei.utils.JwtUtils;
+import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.JwtException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -33,7 +35,18 @@ public class TokenInterceptor implements HandlerInterceptor {
 
         // 3. 校验 JWT 令牌
         try {
-            JwtUtils.parseJwt(jwt);
+            Claims claims = JwtUtils.parseJwt(jwt);
+
+            Integer empId = claims.get("id", Integer.class);
+
+            if (empId == null) {
+                response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+                return false;
+            }
+
+            // 保存当前登录员工 ID
+            CurrentHolder.setCurrentId(empId);
+
         } catch (JwtException | IllegalArgumentException e) {
             log.warn("JWT 校验失败: {}", e.getClass().getSimpleName());
             response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
@@ -44,5 +57,4 @@ public class TokenInterceptor implements HandlerInterceptor {
         log.debug("JWT 校验成功，放行请求");
         return true;
     }
-
 }
